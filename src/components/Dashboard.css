@@ -79,7 +79,6 @@ th, td {
 }
 
 .modal{
-    display: none;
     position: fixed;
     top: 0;
     left: 0;
@@ -109,20 +108,17 @@ input::placeholder{
     font-size: 10px;
 }
 
-button{
+.logout-btn{
   font-size: 0.75rem;
   font-weight: bold;
   margin: 10px 10px;
   padding: 0.6rem 1rem;
-  background-color: #23395B;
-  color: white;
+  background-color: #CBF7ED;
+  color: black;
   border: none;
   border-radius: 8px;
 }
-.btn2{
-  background-color: #CBF7ED;
-  color: black;
-}
+
 
 @media (max-width: 400px) {
 

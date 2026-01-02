@@ -1,4 +1,5 @@
 import { useState } from "react";
+import './RecordForm.css'
 
 export function RecordForm({records,onSave,onCancel}){
     const [form, setForm]=useState(
@@ -31,8 +32,8 @@ export function RecordForm({records,onSave,onCancel}){
                         <input placeholder="Role" value={form.role}
                             onChange={e=>setForm({...form,role:e.target.value})} />
 
-                        <button className="btn2" onClick={()=>onSave(form)}>Save</button>
-                        <button className="btn2" onClick={onCancel}>Cancel</button>
+                        <button className="save-edit-btn" onClick={()=>onSave(form)}>Save</button>
+                        <button className="save-edit-btn" onClick={onCancel}>Cancel</button>
                     </div>
                 </div>
 

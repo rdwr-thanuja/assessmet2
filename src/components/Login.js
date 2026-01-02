@@ -27,7 +27,7 @@ export function Login() {
 
         localStorage.setItem("currentUser", JSON.stringify(user));
 
-        navigate("/dashboard");
+        navigate("/dashboard",{replace:true});
 
 
 
@@ -43,7 +43,7 @@ export function Login() {
                 <label htmlFor="loginPassword">PASSWORD</label>
                 <input id="loginPassword" type="password" placeholder="Password" value={credentials.password} onChange={e => setCredentials({ ...credentials, password: e.target.value })} />
 
-                <button type='submit'>LOG IN</button>
+                <button className='login-btn' type='submit'>LOG IN</button>
                 <p>No account? <Link to="/">Register</Link></p>
             </form>
         </div>

@@ -11,7 +11,7 @@ export function Dashboard() {
     const [user, setUser] = useState(null);
     const [records, setRecords] = useState([]);
     const [showForm, setShowForm] = useState(false);
-    const [editIndex,setEditIndex]=useState(null)
+    const [editIndex, setEditIndex] = useState(null)
 
 
     useEffect(() => {
@@ -28,7 +28,7 @@ export function Dashboard() {
     function logout() {
         localStorage.removeItem("currentUser");
         setUser(null)
-        navigate("/login")
+        navigate("/login", {replace:true})
 
     }
 
@@ -39,19 +39,23 @@ export function Dashboard() {
         localStorage.setItem("records", JSON.stringify(updatedRecord));
     }
 
-    function saveRecord(form){
-        const updated=[...records];
+    function saveRecord(form) {
+        const updated = [...records];
 
-        if(editIndex!==null){
-            updated[editIndex]=form;
-        }else{
+        if (editIndex !== null) {
+            updated[editIndex] = form;
+        } else {
             updated.push(form)
         }
 
         setRecords(updated)
-        localStorage.setItem("records",JSON.stringify(updated));
+        localStorage.setItem("records", JSON.stringify(updated));
         setEditIndex(null)
         setShowForm(false)
+    }
+
+    if (!user) {
+        return <p>Loading...</p>;
     }
 
     return (
@@ -59,7 +63,7 @@ export function Dashboard() {
             <header>
                 <h1>DASHBOARD</h1>
                 <div className="nav">
-                    <button onClick={logout}>Logout</button>
+                    <button onClick={logout} className='logout-btn'>Logout</button>
                     <button onClick={() => navigate("/profile")} className="profile-btn">Profile</button>
                 </div>
             </header>
@@ -90,7 +94,7 @@ export function Dashboard() {
 
                             {records.map((r, i) => {
 
-                                if (user.role === "customer" && user.username !== "r.username") return null;
+                                if (user.role === "customer" && user.username !== r.username) return null;
 
                                 return (
                                     <RecordItem
@@ -112,13 +116,13 @@ export function Dashboard() {
 
                 {showForm && (
                     <RecordForm
-                     records={editIndex!==null?records[editIndex]: null}
-                     onSave={saveRecord}
-                     onCancel={()=>setShowForm(false)}
+                        records={editIndex !== null ? records[editIndex] : null}
+                        onSave={saveRecord}
+                        onCancel={() => setShowForm(false)}
                     />
                 )}
- 
-                
+
+
 
 
             </main>
