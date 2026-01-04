@@ -1,21 +1,23 @@
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import './Login.css'
 import { Link, useNavigate } from 'react-router-dom';
+import { AuthContext } from '../context/AuthContext';
 
 export function Login() {
 
     const navigate=useNavigate();
+    const {login}=useContext(AuthContext);
 
     const [credentials, setCredentials] = useState({
         username: "",
         password: ""
     })
 
-    function login(e) {
+    function handlelogin(e) {
 
         e.preventDefault();
         let users = JSON.parse(localStorage.getItem("users")) || [];
-        console.log(users)
+        //console.log(users)
 
         const user = users.find(u => u.username === credentials.username && u.password === credentials.password);
         console.log(user)
@@ -25,7 +27,7 @@ export function Login() {
             return;
         }
 
-        localStorage.setItem("currentUser", JSON.stringify(user));
+        login(user);
 
         navigate("/dashboard",{replace:true});
 
@@ -35,7 +37,7 @@ export function Login() {
 
     return (
         <div className="center">
-            <form className="card" onSubmit={login}>
+            <form className="card" onSubmit={handlelogin}>
                 <h1>LOG IN</h1>
 
                 <label htmlFor="loginUsername">USERNAME</label>

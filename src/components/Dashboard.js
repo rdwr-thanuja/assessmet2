@@ -1,33 +1,31 @@
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { RecordItem } from './RecordItem';
 import { RecordForm } from './RecordForm';
+import { AuthContext } from '../context/AuthContext';
 import './Dashboard.css'
 
 export function Dashboard() {
 
     const navigate = useNavigate();
+    const {user,logout}=useContext(AuthContext);
 
-    const [user, setUser] = useState(null);
     const [records, setRecords] = useState([]);
     const [showForm, setShowForm] = useState(false);
     const [editIndex, setEditIndex] = useState(null)
 
 
     useEffect(() => {
-        const currentUser = JSON.parse(localStorage.getItem("currentUser"));
-        if (!currentUser) {
-            navigate("/login")
+        if (!user) {
+            navigate("/login", {replace:true});
             return;
         }
-        setUser(currentUser);
         setRecords(JSON.parse(localStorage.getItem("records")) || [])
-    }, []);
+    }, [user,navigate]);
 
 
-    function logout() {
-        localStorage.removeItem("currentUser");
-        setUser(null)
+    function handlelogout() {
+        logout()
         navigate("/login", {replace:true})
 
     }
@@ -63,7 +61,7 @@ export function Dashboard() {
             <header>
                 <h1>DASHBOARD</h1>
                 <div className="nav">
-                    <button onClick={logout} className='logout-btn'>Logout</button>
+                    <button onClick={handlelogout} className='logout-btn'>Logout</button>
                     <button onClick={() => navigate("/profile")} className="profile-btn">Profile</button>
                 </div>
             </header>
