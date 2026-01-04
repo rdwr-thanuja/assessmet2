@@ -2,11 +2,19 @@ import { useContext, useState } from 'react';
 import './Login.css'
 import { Link, useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
+import {
+    Box,
+    Button,
+    TextField,
+    Typography,
+    Paper,
+    Stack
+} from "@mui/material";
 
 export function Login() {
 
-    const navigate=useNavigate();
-    const {login}=useContext(AuthContext);
+    const navigate = useNavigate();
+    const { login } = useContext(AuthContext);
 
     const [credentials, setCredentials] = useState({
         username: "",
@@ -29,26 +37,90 @@ export function Login() {
 
         login(user);
 
-        navigate("/dashboard",{replace:true});
+        navigate("/dashboard", { replace: true });
 
 
 
     }
 
     return (
-        <div className="center">
-            <form className="card" onSubmit={handlelogin}>
-                <h1>LOG IN</h1>
+        <Box
+            minHeight="100vh"
+            display="flex"
+            justifyContent="center"
+            alignItems={'center'}
+            bgcolor={"#f5f5f5"}
+            sx={{ background: "linear-gradient(#CBF7ED,#8EA8C3)" }}
+        >
+            <Paper elevation={4} sx={{ p: 4, width: 360, bgcolor: "#23395B", color: "white" }}>
+                <Typography variant="h5" textAlign="center" mb={2}>
+                    LOG IN
+                </Typography>
+                <Box component="form" onSubmit={handlelogin}>
+                    <Stack spacing={2}>
 
-                <label htmlFor="loginUsername">USERNAME</label>
-                <input id="loginUsername" placeholder="Username" value={credentials.username} onChange={e => setCredentials({ ...credentials, username: e.target.value })} />
-                <label htmlFor="loginPassword">PASSWORD</label>
-                <input id="loginPassword" type="password" placeholder="Password" value={credentials.password} onChange={e => setCredentials({ ...credentials, password: e.target.value })} />
+                        <TextField
+                            label="Username"
+                            fullWidth
+                            required
+                            sx={{
+                                input: { color: "white" },                 // typed text
+                                label: { color: "white" },
+                                "& label.Mui-focused": { color: "#CBF7ED" }, // focused label
 
-                <button className='login-btn' type='submit'>LOG IN</button>
-                <p>No account? <Link to="/">Register</Link></p>
-            </form>
-        </div>
+                            }}
+                            value={credentials.username}
+                            onChange={(e) =>
+                                setCredentials({
+                                    ...credentials,
+                                    username: e.target.value
+                                })
+                            }
+                        />
+                        <TextField
+                            label="Password"
+                            type="password"
+                            fullWidth
+                            required
+                            sx={{
+                                input: { color: "white" },                 // typed text
+                                label: { color: "white" },
+                                "& label.Mui-focused": { color: "#CBF7ED" }, // focused label
+
+                            }}
+                            value={credentials.password}
+                            onChange={(e) =>
+                                setCredentials({
+                                    ...credentials,
+                                    password: e.target.value
+                                })
+                            }
+                        />
+
+                        <Button
+                            type="submit"
+                            variant="contained"
+                            fullWidth
+                            sx={{
+                                bgcolor: "#CBF7ED",
+                                color: "#23395B",
+                                "&:hover": {
+                                    bgcolor: "#AEEBE0"
+                                }
+                            }}
+                        >
+                            Login
+                        </Button>
+                    </Stack>
+                </Box>
+                <Typography mt={2} textAlign="center" variant="body2">
+                    No account? {" "}
+                    <Link to="/" >
+                        Register
+                    </Link>
+                </Typography>
+            </Paper>
+        </Box>
     );
 
 }

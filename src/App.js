@@ -3,7 +3,7 @@ import { Register } from './components/Register';
 import { Login } from './components/Login';
 import { Dashboard } from './components/Dashboard';
 import { Profile } from './components/Profile';
-import { Routes, Route,BrowserRouter} from 'react-router-dom';
+import { Routes, Route} from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 
 
@@ -14,7 +14,7 @@ function App() {
 
 
   return (
-    <BrowserRouter>
+
     <AuthProvider> 
     <Routes>
       <Route index element={<Register />} />
@@ -24,7 +24,7 @@ function App() {
 
     </Routes>
     </AuthProvider>
-    </BrowserRouter>
+
   );
 }
 
